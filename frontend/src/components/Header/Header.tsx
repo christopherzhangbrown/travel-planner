@@ -54,7 +54,7 @@ export default function Header() {
 
   return (
     <header className="header">
-      <div className="branding">Name of Product</div>
+      <div className="branding">Travel Planner</div>
 
       <button 
         className="mobile-menu-toggle" 
@@ -90,7 +90,7 @@ export default function Header() {
         <div className="login-btn">
           <button
             onClick={() => setShowPrivacySettings(true)}
-            className="privacy-btn"
+            className="privacy-btn nav-link"
             aria-label="Privacy Settings"
             title="Privacy Settings"
           >
@@ -98,21 +98,21 @@ export default function Header() {
           </button>
           
           {user ? (
-            <div className="flex items-center gap-3">
-              <span className="text-sm text-gray-700">
+            <>
+              <span className="user-name">
                 {user.displayName || user.email}
               </span>
               <button
                 onClick={handleSignOut}
-                className="text-blue-500 hover:text-blue-700 cursor-pointer"
+                className="nav-link sign-out-btn"
               >
-                Sign out
+                Sign Out
               </button>
-            </div>
+            </>
           ) : (
             <button
               onClick={() => navigate('/login')}
-              className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded transition-colors"
+              className="nav-link sign-in-btn"
             >
               Log In
             </button>

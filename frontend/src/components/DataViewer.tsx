@@ -43,6 +43,7 @@ const getVariableLabel = (variableCode: string): string => {
 };
 
 const DataViewer: React.FC<DataViewerProps> = () => {
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const [formData, setFormData] = useState<FormData>({
     dataSource: 'acs', // Default to ACS
     latitude: '42.3601', // ACS and FBI: Default to Boston, MA
@@ -512,9 +513,20 @@ const DataViewer: React.FC<DataViewerProps> = () => {
   };
 
   return (
-    <div className="data-viewer">
-      <h2>Data Viewer</h2>
-      {renderForm()}
+    <div className={`data-viewer ${isExpanded ? 'expanded' : 'collapsed'}`}>
+      <button 
+        className="data-viewer-toggle" 
+        onClick={() => setIsExpanded(!isExpanded)}
+        aria-label={isExpanded ? 'Close Data Viewer' : 'Open Data Viewer'}
+        title={isExpanded ? 'Close Data Viewer' : 'Open Data Viewer'}
+      />
+      
+      <div className="data-viewer-content">
+        <div className="data-viewer-header">
+          <h2>Data Viewer</h2>
+        </div>
+        
+        {renderForm()}
       
       {queryUrl && (
         <div className="query-display">
@@ -552,6 +564,7 @@ const DataViewer: React.FC<DataViewerProps> = () => {
           </details>
         </div>
       )}
+      </div>
     </div>
   );
 };

@@ -127,6 +127,10 @@ export default function SavedTrips({ onTripSelect }: SavedTripsProps) {
   const formatDate = (dateString: string) => {
     try {
       const date = new Date(dateString);
+      // Check if date is valid
+      if (isNaN(date.getTime())) {
+        return dateString;
+      }
       // Use a more detailed date format
       return date.toLocaleDateString('en-US', { 
         month: 'short', 
@@ -138,18 +142,48 @@ export default function SavedTrips({ onTripSelect }: SavedTripsProps) {
     }
   };
 
+  const formatUpdatedDate = (dateString: string | null) => {
+    if (!dateString) return '';
+    
+    try {
+      const date = new Date(dateString);
+      // Check if date is valid
+      if (isNaN(date.getTime())) {
+        return '';
+      }
+      return date.toLocaleDateString('en-US', { 
+        month: 'short', 
+        day: 'numeric', 
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    } catch (e) {
+      return '';
+    }
+  };
+
   if (!user) {
     return (
       <div className="saved-trips-container">
-        <h2>Saved Trips</h2>
-        <p>Please sign in to view your saved trips.</p>
+        <div className="saved-trips-header">
+          <h2>My Saved Trips</h2>
+          <p className="trips-subtitle">Please sign in to view your saved trips.</p>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="saved-trips-container">
-      <h2>Saved Trips</h2>
+      <div className="saved-trips-header">
+        <h2>My Saved Trips</h2>
+        <p className="trips-subtitle">
+          {trips.length > 0 
+            ? `You have ${trips.length} saved ${trips.length === 1 ? 'trip' : 'trips'}`
+            : 'Start planning your adventures!'}
+        </p>
+      </div>
       
       {isLoading && <p className="loading">Loading your trips...</p>}
       
@@ -182,8 +216,8 @@ export default function SavedTrips({ onTripSelect }: SavedTripsProps) {
                 </div>
                 <div className="trip-meta">
                   <span className="updated-at">
-                    {trip.updatedAt 
-                      ? `Last updated: ${new Date(trip.updatedAt).toLocaleDateString()}` 
+                    {trip.updatedAt && formatUpdatedDate(trip.updatedAt)
+                      ? `Last updated: ${formatUpdatedDate(trip.updatedAt)}` 
                       : ""}
                   </span>
                   <button

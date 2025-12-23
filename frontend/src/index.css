@@ -9,9 +9,24 @@ body {
   padding: 0;
 }
 
-/* Mobile responsive - hide DataViewer sidebar */
+/* Mobile responsive - adjust DataViewer for small screens */
 @media (max-width: 768px) {
-  .data-viewer-sidebar {
-    display: none !important;
+  .data-viewer.expanded {
+    width: 100vw !important;
+    border-radius: 0 !important;
+  }
+  
+  .data-viewer-toggle {
+    right: 20px !important;
+    bottom: 20px !important;
+    width: 56px !important;
+    height: 56px !important;
+  }
+}
+
+/* Tablet responsive */
+@media (max-width: 1024px) {
+  .data-viewer.expanded {
+    width: 380px;
   }
 }

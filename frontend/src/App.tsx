@@ -38,10 +38,8 @@ function App() {
     // <ClerkProvider publishableKey={clerkFrontendApi}>
     <>
       <Router>
+        <DataViewer />
         <div style={{ display: "flex", minHeight: "100vh" }}>
-          <aside className="data-viewer-sidebar" style={{ width: 380, position: "relative", zIndex: 20, paddingTop: "80px" }}>
-            <DataViewer />
-          </aside>
           <div style={{ flex: 1 }}>
             <Header />
             <Routes>
