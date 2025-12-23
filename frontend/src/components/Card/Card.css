@@ -1,0 +1,48 @@
+.custom-card {
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+  background-color: #fff;
+}
+
+.custom-card h2,
+.custom-card h3,
+.custom-card h4,
+.custom-card h5,
+.custom-card h6 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.custom-card p {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #555;
+}
+
+.custom-card.interactive {
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+/* Focus visible styles for keyboard users */
+.custom-card.interactive:focus {
+  outline: 2px solid #00b894;
+  outline-offset: 2px;
+}
+
+.custom-card.interactive:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.custom-card.interactive:active {
+  transform: translateY(1px);
+}
+
+/* High contrast mode support */
+@media (forced-colors: active) {
+  .custom-card.interactive:focus {
+    outline: 3px solid CanvasText;
+  }
+}

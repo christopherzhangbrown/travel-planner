@@ -1,0 +1,85 @@
+# Backend Server
+
+## Endpoints
+
+### Activities
+
+- **POST /upload-csv**: Uploads CSV from Google Sheets or local file and caches activities.
+- **GET /activityLocations**: Returns initial activity locations from sample CSV.
+
+### Weather
+
+- **POST /upload-weather-csv**: Fetches weather data for loaded tiles, computes Voronoi polygons, and assigns weather to activities.
+
+### Tiles
+
+- **POST /update-visible-tiles**: Updates visible tiles and triggers activity, graph, and weather updates.
+
+### Redlining
+
+- **POST /highlight-redlining**: Returns redlining features filtered by visible tiles.
+
+### Filters
+
+- **POST /filter**: Filters activities by criteria (boolean or operator-based).
+
+### Routing
+
+- **POST /find-path**: Calculates best routes through activities using multi-stop A\*.
+
+### Trips (Firebase Firestore)
+
+- **POST /savePins**: Save or update a trip with pins to Firestore. Requires authentication.
+- **GET /trips**: Get all trips for the authenticated user.
+- **GET /trips/:tripId**: Get a specific trip by ID. Requires ownership verification.
+- **DELETE /trips/:tripId**: Delete a trip by ID. Requires ownership verification.
+- **GET /debug/trips**: (Debug only) Returns all trips in Firestore.
+
+---
+
+## Installation
+
+`npm install`
+Also create a .env file and paste
+
+NOAA_API_TOKEN= get your token from here https://www.ncdc.noaa.gov/cdo-web/token
+PORT=3001
+SPREADSHEET=https://docs.google.com/spreadsheets/d/1966LRbZilujssoH7i9mXXpTeDbQ9RDStNPl0sNibOvw/export?format=csv&gid=0
+
+### Firebase Admin SDK Setup (Required for Trip Saving)
+
+You need to configure Firebase Admin credentials. Choose ONE of the following options:
+
+**Option 1: Service Account JSON as Environment Variable (Recommended for Production)**
+1. Go to Firebase Console > Project Settings > Service Accounts
+2. Click "Generate new private key" and download the JSON file
+3. Copy the entire JSON content and set it as an environment variable:
+   ```
+   FIREBASE_SERVICE_ACCOUNT='{"type":"service_account","project_id":"...","private_key_id":"...","private_key":"...","client_email":"...","client_id":"...","auth_uri":"...","token_uri":"...","auth_provider_x509_cert_url":"...","client_x509_cert_url":"..."}'
+   ```
+
+**Option 2: Path to Service Account JSON (Recommended for Development)**
+1. Go to Firebase Console > Project Settings > Service Accounts
+2. Click "Generate new private key" and download the JSON file
+3. Save the file (e.g., `firebase-service-account.json`) in a secure location OUTSIDE the repo
+4. Set the environment variable to point to that file:
+   ```
+   GOOGLE_APPLICATION_CREDENTIALS="/path/to/your/firebase-service-account.json"
+   ```
+
+**IMPORTANT**: Never commit your service account JSON file to the repository!
+
+at last download the redlinning data and create a data folder under backend, inside place a file named redliningData.json found here:
+https://drive.google.com/file/d/1vCFbyVQl_5ABWLulOGKhuuiWA1i2cK_R/view?usp=drive_link
+
+## Scripts
+
+| Command                  | Description                                             |
+| ------------------------ | ------------------------------------------------------- | ------------------------------- |
+| `npm run dev`            | Start server in development mode using ts-node.         |
+| `npm run debug`          | Start server with Node.js inspector for debugging.      | Go to chrome://inspect/#devices |
+| `npm run test`           | Run all tests using Vitest.                             |
+| `npm run test:watch`     | Run Vitest in watch mode.                               |
+| `npm run test:external`  | Run tests that require external resources.              |
+| `npm run test:file`      | Run Vitest for a single file.                           |
+| ------------------------ | ------------------------------------------------------- |

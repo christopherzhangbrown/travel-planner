@@ -1,0 +1,42 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "test": "vitest run",
+    "test:external": "RUN_EXTERNAL=true vitest run",
+    "test:watch": "vitest watch",
+    "test:file": "vitest run",
+    "test:playwright": "playwright test",
+    "debug": "node --inspect --enable-source-maps --loader ts-node/esm src/server.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "csv-parser": "^3.2.0",
+    "d3-delaunay": "^6.0.4",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.5.0",
+    "node-cache": "^5.1.2",
+    "node-fetch": "^3.3.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/cors": "^2.8.19",
+    "@types/d3-delaunay": "^6.0.4",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.19.7",
+    "playwright": "^1.55.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

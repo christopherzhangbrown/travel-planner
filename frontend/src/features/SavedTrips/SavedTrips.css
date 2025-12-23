@@ -1,0 +1,160 @@
+.saved-trips-container {
+  padding: 1rem;
+}
+
+.saved-trips-container h2 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.trip-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.trip-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.25rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.5rem;
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-left: 4px solid #4a90e2;
+}
+
+.trip-item:hover {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.trip-info h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.trip-info p {
+  margin: 0.35rem 0;
+  color: #555;
+  line-height: 1.4;
+}
+
+.trip-info .destination {
+  font-size: 0.95rem;
+  color: #3a3a3a;
+}
+
+.trip-dates {
+  font-size: 0.95rem;
+  color: #3a3a3a;
+  margin-top: 0.5rem;
+}
+
+.trip-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-size: 0.85rem;
+  color: #777;
+  padding-left: 1rem;
+  min-width: 120px;
+  gap: 0.5rem;
+}
+
+.delete-button {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.delete-button:hover {
+  background-color: #b71c1c;
+}
+
+.delete-button:disabled {
+  background-color: #e57373;
+  cursor: not-allowed;
+}
+
+.loading, .error, .no-trips {
+  padding: 1rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.error {
+  color: #d32f2f;
+  background-color: #ffebee;
+  border-radius: 0.25rem;
+}
+
+.no-trips {
+  color: #666;
+  font-style: italic;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  .saved-trips-container {
+    padding: 1rem 0.75rem;
+    margin-top: 4rem;
+  }
+
+  .saved-trips-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .trip-item {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .trip-meta {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-left: 0;
+    margin-top: 1rem;
+    min-width: auto;
+  }
+
+  .delete-button {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .saved-trips-container {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .saved-trips-container h2 {
+    font-size: 1.3rem;
+  }
+
+  .trip-item {
+    padding: 0.75rem;
+  }
+
+  .trip-info h3 {
+    font-size: 1.1rem;
+  }
+
+  .trip-info p,
+  .trip-dates {
+    font-size: 0.85rem;
+  }
+}

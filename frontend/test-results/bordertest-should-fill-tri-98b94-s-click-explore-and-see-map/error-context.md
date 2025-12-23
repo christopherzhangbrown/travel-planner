@@ -1,0 +1,69 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - banner [ref=e5]:
+      - generic [ref=e6] [cursor=pointer]: Name of Product
+      - generic [ref=e7]:
+        - link "Predetermined Trips" [ref=e8] [cursor=pointer]:
+          - /url: /
+        - link "Previous Trips" [ref=e9] [cursor=pointer]:
+          - /url: /saved-trips
+      - generic [ref=e11] [cursor=pointer]:
+        - button "Sign in with Google" [ref=e12]
+        - link "or use Email" [ref=e13]:
+          - /url: /login
+    - main [ref=e14]:
+      - generic [ref=e16]:
+        - heading "Let’s Discover the World Together" [level=1] [ref=e17]
+        - paragraph [ref=e18]: Find the best trips and experiences, tailored to your perfect days.
+        - generic [ref=e19]:
+          - generic [ref=e20]:
+            - generic [ref=e21]: Destination
+            - textbox "e.g. San Francisco" [ref=e23]: San Francisco10/18/2025
+          - generic [ref=e25]:
+            - generic [ref=e26]: Arrival
+            - textbox "Arrival" [ref=e30]: 10/18/2025
+            - generic [ref=e31]: Use arrow keys to navigate calendar. Press Enter to select a date. Tab to move between date picker fields.
+          - generic [ref=e33]:
+            - generic [ref=e34]: Departure
+            - textbox "Departure" [ref=e38]
+            - generic [ref=e39]: Use arrow keys to navigate calendar. Press Enter to select a date. Tab to move between date picker fields.
+          - button "Explore" [active] [ref=e40] [cursor=pointer]
+    - region "Notifications Alt+T"
+  - complementary [ref=e43]:
+    - generic [ref=e44]:
+      - heading "Data Viewer" [level=2] [ref=e45]
+      - generic [ref=e46]:
+        - generic [ref=e47]:
+          - generic [ref=e48]: "Data Source:"
+          - combobox "Data Source:" [ref=e49]:
+            - option "ACS (American Community Survey)" [selected]
+            - option "FBI Arrest Data"
+        - generic [ref=e50]:
+          - generic [ref=e51]: "Latitude:"
+          - textbox "Latitude:" [ref=e52]: "42.3601"
+        - generic [ref=e53]:
+          - generic [ref=e54]: "Longitude:"
+          - textbox "Longitude:" [ref=e55]: "-71.0589"
+        - generic [ref=e56]:
+          - generic [ref=e57]: "Variables (comma separated):"
+          - textbox "Variables (comma separated):" [ref=e58]: S0101_C01_001E,S1701_C01_001E
+          - generic [ref=e59]: "Example: S0101_C01_001E,S1701_C01_001E"
+        - generic [ref=e60]:
+          - generic [ref=e61]: "Top Level Granularity:"
+          - combobox "Top Level Granularity:" [ref=e62]:
+            - option "All"
+            - option "State" [selected]
+            - option "County"
+            - option "Place"
+        - generic [ref=e63]:
+          - generic [ref=e64]: "Bottom Level Granularity:"
+          - combobox "Bottom Level Granularity:" [ref=e65]:
+            - option "All"
+            - option "State"
+            - option "County" [selected]
+            - option "Place"
+        - button "Fetch Data" [ref=e66] [cursor=pointer]
+```

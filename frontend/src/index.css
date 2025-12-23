@@ -1,0 +1,17 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+/* Mobile responsive - hide DataViewer sidebar */
+@media (max-width: 768px) {
+  .data-viewer-sidebar {
+    display: none !important;
+  }
+}

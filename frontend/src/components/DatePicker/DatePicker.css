@@ -1,0 +1,150 @@
+.date-picker-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.date-picker-wrapper label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: white;
+}
+
+.date-picker-input {
+  padding: 0.6rem 0.8rem;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: white;
+  color: #333;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.date-picker-input::placeholder {
+  color: #aaa;
+  opacity: 1;
+}
+
+.date-picker-input:focus,
+.date-picker-input.focused {
+  outline: none;
+  border-color: #00b894;
+  box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.2);
+}
+
+/* High contrast mode support */
+@media (forced-colors: active) {
+  .date-picker-input:focus,
+  .date-picker-input.focused {
+    outline: 3px solid Highlight;
+  }
+}
+
+.react-datepicker {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  background: white;
+  padding: 0.6rem;
+  z-index: 9999 !important;
+}
+
+.react-datepicker__header {
+  background-color: #f4f4f4;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background-color: #00b894 !important;
+  color: white !important;
+  border-radius: 50%;
+}
+
+.react-datepicker__day:hover {
+  background-color: #e0f7f3;
+  border-radius: 50%;
+}
+
+/* Accessibility helper classes */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.required-indicator {
+  color: #d32f2f;
+  margin-left: 2px;
+}
+
+.error-message {
+  color: #d32f2f;
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+/* Make date picker container accessible */
+.date-picker-container {
+  position: relative;
+  width: 100%;
+}
+
+.required-empty {
+  border-color: #ff9800;
+}
+
+.required-empty:focus {
+  border-color: #d32f2f;
+  box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.2);
+}
+
+/* Help users understand required fields better */
+.date-picker-wrapper label .required-indicator {
+  color: #d32f2f;
+  margin-left: 2px;
+}
+
+/* Add keyboard focus indication */
+.react-datepicker__input-container:focus-within {
+  outline: 2px solid #00b894;
+  border-radius: 8px;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  .date-picker-input {
+    padding: 0.75rem;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+
+  .react-datepicker {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .date-picker-input {
+    padding: 0.65rem;
+  }
+
+  .date-picker-wrapper label {
+    font-size: 0.85rem;
+  }
+}
+
+.react-datepicker__input-container input::placeholder {
+  color: #aaa;
+  opacity: 1;
+}
